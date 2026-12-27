@@ -39,6 +39,34 @@ the loop. Run it with:
      the **merge gate** and **stop** — do not merge. *(Human gate 2.)*
 4. **Write state back to the thread** so the next tick can pick up exactly where you left off.
 
+## Keep the log and keep moving
+
+- **Start of every tick:** read `LOOP_LESSONS.md` and `loop-notes/log.md` (if it exists),
+  and apply what they say.
+- **As you work:** when something goes wrong, is retried, looks risky or rests on a guess,
+  append one line to `loop-notes/log.md`: date, issue, what happened, what you did about it.
+  Then carry on. A log entry never replaces a human gate or a required halt.
+- **At the plan gate and at Complete:** list the new log entries in the terminal reply. In
+  the issue comment give only the number of them. The log is private: never commit it or
+  copy its text into an issue or pull request.
+- **Lessons:** to make a lesson permanent, propose one line for `LOOP_LESSONS.md` in the
+  pull request. It counts only once a person merges it. Never put secrets or private
+  details in it.
+
+## Hand back to the person
+
+Every time a tick stops (at a human gate, on a failure, or at Complete), end the issue
+comment and the terminal reply with a `### Hand-back` section. The person should not have
+to read the thread or ask. Answer all five, in plain words, one or two lines each:
+
+1. **Goal:** what this issue is trying to achieve.
+2. **What changed:** since the person last acted.
+3. **Why:** the reason for those changes, including any assumption made.
+4. **Evidence:** links to the checks, tests, commits or PR that show it. If there is none,
+   say "none yet".
+5. **What I need from you:** the single next action, with the exact words or link, or
+   "Nothing". At Complete or on a halt, also say to stop the `/loop` schedule.
+
 ## Non-negotiable bounds
 
 - Never push directly to `main`; never bypass required checks (the `pre-pr` hook enforces this).
