@@ -12,6 +12,7 @@ const defaultAirports = require('./api/fixtures/airports.json');
 const { createMockClient } = require('./api/client.js');
 const { findOptions } = require('./chat/options.js');
 const { answer, createConversationStore, nextQuestion } = require('./chat/state.js');
+const { tripSummary } = require('./chat/summary.js');
 
 const MAX_BODY_BYTES = 4096;
 const SESSION_COOKIE = /(?:^|;\s*)book_session=([0-9a-f-]{36})(?:;|$)/;
@@ -85,7 +86,7 @@ function createApp({
   }
 
   async function describe(slots, reply) {
-    if (reply !== null) return { status: 200, body: { reply, slots, options: [] } };
+    if (reply !== null) return { status: 200, body: { reply, slots, options: [], summary: null } };
     try {
       const options = await findOptions(slots, client);
       const found = options.length > 0;
@@ -97,6 +98,8 @@ function createApp({
             : 'I found no flights for this trip. Choose "Start over" to try another.',
           slots,
           options,
+          // Shown only above ranked options; null when a detail is missing.
+          summary: found ? tripSummary(slots) : null,
         },
       };
     } catch (error) {
@@ -107,6 +110,7 @@ function createApp({
           reply: 'Flight search is unavailable right now. Your answers are saved; send any message to try again.',
           slots,
           options: [],
+          summary: null,
         },
       };
     }

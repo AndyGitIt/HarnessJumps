@@ -41,6 +41,25 @@ test('a full conversation ends with three ranked options and survives a reload',
   assert.deepStrictEqual((await chat('GET')).options, last.options);
 });
 
+test('the trip summary comes with the three options once every detail is in', async (t) => {
+  const chat = createSession(await startApp(t));
+  let last;
+  for (const message of ANSWERS) last = await chat('POST', message);
+  assert.equal(last.summary, 'SFO → JFK, 2027-01-10 to 2027-01-17, 2 passengers, Economy, budget 900 USD');
+  assert.equal(last.options.length, 3);
+  assert.equal((await chat('GET')).summary, last.summary);
+});
+
+test('a missing detail gives no summary and no error, and the chat keeps asking', async (t) => {
+  const chat = createSession(await startApp(t));
+  let last;
+  for (const message of ANSWERS.slice(0, -1)) last = await chat('POST', message);
+  assert.equal(last.status, 200);
+  assert.equal(last.summary, null);
+  assert.equal(last.options.length, 0);
+  assert.match(last.reply, /total budget/);
+});
+
 test('invalid input gets a clarifying prompt and keeps earlier answers', async (t) => {
   const chat = createSession(await startApp(t));
   assert.match((await chat('POST', 'ZZZ')).reply, /don't recognize/);

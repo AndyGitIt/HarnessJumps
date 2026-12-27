@@ -13,12 +13,14 @@ function element(tag, text, className) {
   return node;
 }
 
-function addMessage(speaker, text, options = []) {
+function addMessage(speaker, text, options = [], summary = null) {
   const message = element('div', '', `message ${speaker === 'You' ? 'passenger' : 'assistant'}`);
   const line = element('p');
   line.append(element('strong', `${speaker}: `), text);
   message.append(line);
   if (options.length > 0) {
+    // The trip summary sits above the ranked options; null means none is shown.
+    if (summary) message.append(element('p', summary, 'trip-summary'));
     const list = element('ol');
     for (const option of options) {
       const item = element('li');
@@ -60,9 +62,9 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
   run(async () => {
     const message = input.value;
-    const { reply, options } = await callChat('POST', message);
+    const { reply, options, summary } = await callChat('POST', message);
     addMessage('You', message);
-    addMessage('Assistant', reply, options);
+    addMessage('Assistant', reply, options, summary);
     input.value = '';
   });
 });
@@ -78,8 +80,8 @@ reset.addEventListener('click', () => {
 });
 
 run(async () => {
-  const { reply, slots, options } = await callChat('GET');
+  const { reply, slots, options, summary } = await callChat('GET');
   const saved = Object.entries(slots).map(([name, value]) => `${name} ${value}`);
   if (saved.length > 0) addMessage('Assistant', `Welcome back. So far I have: ${saved.join(', ')}.`);
-  addMessage('Assistant', reply, options);
+  addMessage('Assistant', reply, options, summary);
 });
