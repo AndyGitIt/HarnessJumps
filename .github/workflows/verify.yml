@@ -24,24 +24,24 @@ jobs:
       - name: Lint
         run: echo "→ run linters (ruff / eslint / etc.)"
 
-      - name: Unit tests
-        run: echo "→ run unit tests"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-      - name: Integration tests
-        # criterion → check mapping is live:
-        #   happy path            → integration scenario A
-        #   invalid-input recovery → integration scenario B
-        run: echo "→ run integration scenarios A + B"
+      # Real checks, run by `npm test` (node --test over tests/**/*.test.js).
+      # Criterion → check mapping:
+      #   happy path (criterion 1)             → "a full conversation ends with three ranked options"
+      #   invalid-input recovery (criterion 2) → validate.test.js + chat.recovery.test.js
+      #   deterministic ranking (criterion 3)  → rank.fixture.test.js (frozen fixture)
+      #   contract / null-response handling    → client.contract.test.js
+      #   p95 < 2.5s                           → server.test.js timing check
+      - name: Unit, integration, contract and fixture tests
+        run: npm test
 
-      - name: Contract tests
-        # Guards external adapters: a null/edge response must be handled, not crash.
-        run: echo "→ run contract tests against external adapters"
-
-      - name: Deterministic fixture
-        # Ranking/layout is exactly where AI-built features quietly drift between runs.
-        # A fixture-locked test pins the exact output for a frozen input, turning
-        # "correct" from a hope into a wall the loop cannot climb over.
-        run: echo "→ assert output == frozen fixture"
+      # Still placeholders: no linter is configured and no accessibility test exists yet.
+      # Replace these before the PR is treated as passing criterion 4 / a11y.
+      - name: Accessibility
+        run: 'echo "→ TODO - no automated a11y test yet"'
 
   done-condition:
     name: Complete — done-condition (hard gate)
