@@ -1,0 +1,11 @@
+{
+  "currency": "USD",
+  "cabinMultipliers": { "economy": 1, "premium economy": 2, "business": 4, "first": 6 },
+  "flights": [
+    { "suffix": "1", "stops": 0, "durationMinutes": 660, "economyFare": 420 },
+    { "suffix": "2", "stops": 1, "durationMinutes": 845, "economyFare": 310 },
+    { "suffix": "3", "stops": 0, "durationMinutes": 675, "economyFare": 385 },
+    { "suffix": "4", "stops": 2, "durationMinutes": 1130, "economyFare": 240 },
+    { "suffix": "5", "stops": 1, "durationMinutes": 790, "economyFare": 335 }
+  ]
+}
