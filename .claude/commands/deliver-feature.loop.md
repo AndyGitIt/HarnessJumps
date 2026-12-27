@@ -39,6 +39,20 @@ the loop. Run it with:
      the **merge gate** and **stop** — do not merge. *(Human gate 2.)*
 4. **Write state back to the thread** so the next tick can pick up exactly where you left off.
 
+## Hand back to the person
+
+Every time a tick stops (at a human gate, on a failure, or at Complete), end the issue
+comment and the terminal reply with a `### Hand-back` section. The person should not have
+to read the thread or ask. Answer all five, in plain words, one or two lines each:
+
+1. **Goal:** what this issue is trying to achieve.
+2. **What changed:** since the person last acted.
+3. **Why:** the reason for those changes, including any assumption made.
+4. **Evidence:** links to the checks, tests, commits or PR that show it. If there is none,
+   say "none yet".
+5. **What I need from you:** the single next action, with the exact words or link, or
+   "Nothing". At Complete or on a halt, also say to stop the `/loop` schedule.
+
 ## Non-negotiable bounds
 
 - Never push directly to `main`; never bypass required checks (the `pre-pr` hook enforces this).
