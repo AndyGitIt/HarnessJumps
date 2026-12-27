@@ -1,0 +1,11 @@
+{
+  "slots": { "budget": 900 },
+  "options": [
+    { "id": "OPT-E", "currency": "USD", "priceTotal": 640, "durationMinutes": 395, "stops": 1 },
+    { "id": "OPT-A", "currency": "USD", "priceTotal": 720, "durationMinutes": 330, "stops": 0 },
+    { "id": "OPT-C", "currency": "USD", "priceTotal": 720, "durationMinutes": 330, "stops": 0 },
+    { "id": "OPT-B", "currency": "USD", "priceTotal": 510, "durationMinutes": 480, "stops": 2 },
+    { "id": "OPT-D", "currency": "USD", "priceTotal": 1100, "durationMinutes": 300, "stops": 0 },
+    { "id": "OPT-F", "currency": "USD", "priceTotal": 690, "durationMinutes": 610, "stops": 1 }
+  ]
+}

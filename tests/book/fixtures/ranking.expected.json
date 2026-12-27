@@ -1,0 +1,23 @@
+[
+  {
+    "rank": 1,
+    "id": "OPT-A",
+    "priceTotal": 720,
+    "currency": "USD",
+    "rationale": "Nonstop, 5h 30m, 720 USD, within budget"
+  },
+  {
+    "rank": 2,
+    "id": "OPT-C",
+    "priceTotal": 720,
+    "currency": "USD",
+    "rationale": "Nonstop, 5h 30m, 720 USD, within budget"
+  },
+  {
+    "rank": 3,
+    "id": "OPT-E",
+    "priceTotal": 640,
+    "currency": "USD",
+    "rationale": "1 stop, 6h 35m, 640 USD, within budget"
+  }
+]
