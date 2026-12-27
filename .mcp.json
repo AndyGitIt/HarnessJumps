@@ -1,0 +1,34 @@
+{
+  "$comment": [
+    "Verify & Recover connector — the loop's least-privilege runtime capability for",
+    "reading CI logs and writing status back to the issue/PR thread. Treat MCP",
+    "connectors like production dependencies: read-only first, scoped tokens,",
+    "logging on. The loop should be able to read CI logs and write to the thread —",
+    "never hold write access to secrets or production."
+  ],
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "$scopes": [
+        "issues:read",
+        "issues:write",
+        "pull_requests:read",
+        "pull_requests:write",
+        "actions:read"
+      ],
+      "$denied": [
+        "secrets:*",
+        "contents:write:main",
+        "deployments:*",
+        "environments:production"
+      ]
+    }
+  }
+}
