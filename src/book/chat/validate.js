@@ -56,4 +56,35 @@ function validateReturn(input, departure) {
   return valid(date);
 }
 
-module.exports = { validateAirport, validateDestination, validateDeparture, validateReturn };
+const CABINS = ['economy', 'premium economy', 'business', 'first'];
+const BUDGET_PATTERN = /^\$?(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?$/;
+
+function validatePassengers(input) {
+  const text = clean(input);
+  if (/^[1-9]$/.test(text)) return valid(Number(text));
+  return invalid('Please enter the number of passengers as a whole number from 1 to 9.');
+}
+
+function validateCabin(input) {
+  const cabin = clean(input).toLowerCase();
+  if (CABINS.includes(cabin)) return valid(cabin);
+  return invalid(`Please choose a cabin: ${CABINS.join(', ')}.`);
+}
+
+// Budget is one total for the whole trip, in a single currency.
+function validateBudget(input) {
+  const text = clean(input);
+  const amount = BUDGET_PATTERN.test(text) ? Number(text.replace(/[$,]/g, '')) : 0;
+  if (amount > 0) return valid(amount);
+  return invalid('Please enter your total budget as an amount above zero, such as 900 or $1,200.');
+}
+
+module.exports = {
+  validateAirport,
+  validateDestination,
+  validateDeparture,
+  validateReturn,
+  validatePassengers,
+  validateCabin,
+  validateBudget,
+};
