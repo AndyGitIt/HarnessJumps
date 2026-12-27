@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book a trip</title>
+    <link rel="stylesheet" href="/book/style.css">
+    <script src="/book/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Book a trip</h1>
+      <p>Answer a few questions and get three flight options.</p>
+      <div id="log" role="log" aria-label="Conversation" tabindex="0"></div>
+      <form id="chat">
+        <label for="message">Your answer</label>
+        <div class="row">
+          <input id="message" name="message" type="text" autocomplete="off" maxlength="200" required>
+          <button type="submit">Send</button>
+        </div>
+      </form>
+      <button id="reset" type="button" class="secondary">Start over</button>
+      <noscript>This chat needs JavaScript.</noscript>
+    </main>
+  </body>
+</html>
